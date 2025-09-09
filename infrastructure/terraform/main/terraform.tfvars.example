@@ -1,0 +1,87 @@
+# ==========================================
+# Terraform Configuration Template for Workflow App
+# ==========================================
+# 
+# IMPORTANT: This is a template file for public repositories
+# - Copy this file to terraform.tfvars before using
+# - NEVER commit terraform.tfvars to version control
+# - Sensitive values should be set via environment variables
+#
+# Required Environment Variables:
+# - CLOUDFLARE_API_TOKEN: Your Cloudflare API token (if using Cloudflare DNS)
+# - TF_VAR_project_id: Your GCP project ID (or set below)
+#
+# ==========================================
+
+# Project Configuration
+project_id  = "your-gcp-project-id"  # Can also use TF_VAR_project_id env var
+region      = "asia-northeast1"
+zone        = "asia-northeast1-a"
+environment = "dev"  # dev or prod
+app_name    = "your-app-name"  # Your application name
+domain_name = ""  # Leave empty to skip DNS configuration
+
+# Cloud Run Configuration
+cloud_run_api_config = {
+  cpu               = "2"
+  memory            = "4Gi"
+  min_instances     = 1      # Reduced for dev
+  max_instances     = 10     # Reduced for dev
+  max_concurrency   = 100    # Reduced for dev
+  timeout_seconds   = 300
+}
+
+cloud_run_worker_config = {
+  cpu               = "2"    # Reduced for dev
+  memory            = "4Gi"  # Reduced for dev
+  min_instances     = 0      # Scale to zero in dev
+  max_instances     = 5      # Reduced for dev
+  max_concurrency   = 1
+  timeout_seconds   = 3600
+}
+
+# Database Configuration
+database_config = {
+  tier                    = "db-f1-micro"  # Smallest tier for dev
+  disk_size              = 10              # Reduced for dev
+  disk_type              = "PD_SSD"
+  availability_type      = "ZONAL"         # No HA for dev
+  backup_start_time      = "02:00"
+  point_in_time_recovery = false           # Disabled for dev
+}
+
+# Pub/Sub Configuration (defaults are usually fine)
+# pubsub_config = {
+#   message_retention_duration = "86400s"  # 1 day
+#   ack_deadline_seconds      = 600        # 10 minutes
+#   max_delivery_attempts     = 5
+#   enable_dead_letter        = true
+# }
+
+# Network Configuration (defaults are usually fine)
+# network_config = {
+#   vpc_cidr        = "10.0.0.0/16"
+#   api_subnet      = "10.0.1.0/24"
+#   data_subnet     = "10.0.2.0/24"
+#   worker_subnet   = "10.0.3.0/24"
+# }
+
+# Storage Configuration (defaults are usually fine)
+# storage_buckets = {
+#   uploads   = "uploads"
+#   processed = "processed"
+#   temp      = "temp"
+# }
+
+# Monitoring Configuration
+enable_monitoring = false  # Disabled for dev to save costs
+alert_email      = ""  # Your alert email address
+
+# Build Configuration
+github_repo   = "your-github-username/your-repo"  # GitHub repository
+github_branch = "main"
+
+# Cloudflare DNS Configuration (optional)
+cloudflare_api_token    = ""     # Your Cloudflare API token (sensitive - store in Secret Manager)
+enable_cloudflare_dns   = false  # Set to true if using Cloudflare for DNS
+enable_cloudflare_proxy = false  # Set to true for Cloudflare proxy (orange cloud)

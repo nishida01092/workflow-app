@@ -1,0 +1,349 @@
+{
+  "workflows": [
+    {
+      "name": "Product Image Resizer",
+      "description": "Resizes product images to standard e-commerce dimensions",
+      "useCase": "E-commerce product catalog optimization",
+      "config": {
+        "name": "Product Image Resizer",
+        "description": "Automatically resize product images to 800x800 for catalog display",
+        "status": "active",
+        "nodes": [
+          {
+            "id": "webhook-trigger",
+            "type": "webhook-trigger",
+            "position": { "x": 100, "y": 200 },
+            "config": {
+              "method": "POST",
+              "headers": {}
+            }
+          },
+          {
+            "id": "resize-square",
+            "type": "resize",
+            "position": { "x": 300, "y": 200 },
+            "config": {
+              "width": 800,
+              "height": 800,
+              "fit": "contain",
+              "background": { "r": 255, "g": 255, "b": 255, "alpha": 1 }
+            }
+          },
+          {
+            "id": "webhook-output",
+            "type": "webhook-output",
+            "position": { "x": 500, "y": 200 },
+            "config": {
+              "url": "https://webhook.site/your-unique-id",
+              "method": "POST",
+              "headers": {
+                "Content-Type": "application/json"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "source": "webhook-trigger",
+            "target": "resize-square",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          },
+          {
+            "id": "edge-2",
+            "source": "resize-square",
+            "target": "webhook-output",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Social Media Image Optimizer",
+      "description": "Creates optimized versions for different social platforms",
+      "useCase": "Social media marketing automation",
+      "config": {
+        "name": "Social Media Image Optimizer",
+        "description": "Resize and optimize images for Instagram posts (1080x1080)",
+        "status": "active",
+        "nodes": [
+          {
+            "id": "webhook-trigger",
+            "type": "webhook-trigger",
+            "position": { "x": 100, "y": 200 },
+            "config": {
+              "method": "POST"
+            }
+          },
+          {
+            "id": "resize-instagram",
+            "type": "resize",
+            "position": { "x": 300, "y": 200 },
+            "config": {
+              "width": 1080,
+              "height": 1080,
+              "fit": "cover",
+              "position": "center"
+            }
+          },
+          {
+            "id": "compress",
+            "type": "compress",
+            "position": { "x": 500, "y": 200 },
+            "config": {
+              "quality": 85,
+              "format": "jpeg",
+              "progressive": true
+            }
+          },
+          {
+            "id": "webhook-output",
+            "type": "webhook-output",
+            "position": { "x": 700, "y": 200 },
+            "config": {
+              "url": "https://webhook.site/your-unique-id",
+              "method": "POST"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "source": "webhook-trigger",
+            "target": "resize-instagram",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          },
+          {
+            "id": "edge-2",
+            "source": "resize-instagram",
+            "target": "compress",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          },
+          {
+            "id": "edge-3",
+            "source": "compress",
+            "target": "webhook-output",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Thumbnail Generator",
+      "description": "Creates small thumbnails for gallery previews",
+      "useCase": "Photo gallery and content management systems",
+      "config": {
+        "name": "Thumbnail Generator",
+        "description": "Generate 200x200 thumbnails for image galleries",
+        "status": "active",
+        "nodes": [
+          {
+            "id": "webhook-trigger",
+            "type": "webhook-trigger",
+            "position": { "x": 100, "y": 200 },
+            "config": {}
+          },
+          {
+            "id": "resize-thumb",
+            "type": "resize",
+            "position": { "x": 300, "y": 200 },
+            "config": {
+              "width": 200,
+              "height": 200,
+              "fit": "cover",
+              "position": "attention"
+            }
+          },
+          {
+            "id": "format-webp",
+            "type": "format-convert",
+            "position": { "x": 500, "y": 200 },
+            "config": {
+              "format": "webp",
+              "quality": 80
+            }
+          },
+          {
+            "id": "webhook-output",
+            "type": "webhook-output",
+            "position": { "x": 700, "y": 200 },
+            "config": {
+              "url": "https://webhook.site/your-unique-id",
+              "method": "POST"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "source": "webhook-trigger",
+            "target": "resize-thumb",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          },
+          {
+            "id": "edge-2",
+            "source": "resize-thumb",
+            "target": "format-webp",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          },
+          {
+            "id": "edge-3",
+            "source": "format-webp",
+            "target": "webhook-output",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Web Performance Optimizer",
+      "description": "Optimizes images for fast web loading",
+      "useCase": "Website performance optimization",
+      "config": {
+        "name": "Web Performance Optimizer",
+        "description": "Resize to max 1920px width and convert to WebP for optimal web performance",
+        "status": "active",
+        "nodes": [
+          {
+            "id": "webhook-trigger",
+            "type": "webhook-trigger",
+            "position": { "x": 100, "y": 200 },
+            "config": {}
+          },
+          {
+            "id": "resize-web",
+            "type": "resize",
+            "position": { "x": 300, "y": 200 },
+            "config": {
+              "width": 1920,
+              "height": null,
+              "fit": "inside",
+              "withoutEnlargement": true
+            }
+          },
+          {
+            "id": "convert-webp",
+            "type": "format-convert",
+            "position": { "x": 500, "y": 200 },
+            "config": {
+              "format": "webp",
+              "quality": 85,
+              "effort": 4
+            }
+          },
+          {
+            "id": "webhook-output",
+            "type": "webhook-output",
+            "position": { "x": 700, "y": 200 },
+            "config": {
+              "url": "https://webhook.site/your-unique-id",
+              "method": "POST"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "source": "webhook-trigger",
+            "target": "resize-web",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          },
+          {
+            "id": "edge-2",
+            "source": "resize-web",
+            "target": "convert-webp",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          },
+          {
+            "id": "edge-3",
+            "source": "convert-webp",
+            "target": "webhook-output",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Avatar Processor",
+      "description": "Creates circular avatars from uploaded images",
+      "useCase": "User profile picture processing",
+      "config": {
+        "name": "Avatar Processor",
+        "description": "Create 400x400 circular avatars with consistent sizing",
+        "status": "active",
+        "nodes": [
+          {
+            "id": "webhook-trigger",
+            "type": "webhook-trigger",
+            "position": { "x": 100, "y": 200 },
+            "config": {}
+          },
+          {
+            "id": "resize-avatar",
+            "type": "resize",
+            "position": { "x": 300, "y": 200 },
+            "config": {
+              "width": 400,
+              "height": 400,
+              "fit": "cover",
+              "position": "center"
+            }
+          },
+          {
+            "id": "compress-avatar",
+            "type": "compress",
+            "position": { "x": 500, "y": 200 },
+            "config": {
+              "quality": 90,
+              "format": "jpeg",
+              "stripMetadata": true
+            }
+          },
+          {
+            "id": "webhook-output",
+            "type": "webhook-output",
+            "position": { "x": 700, "y": 200 },
+            "config": {
+              "url": "https://webhook.site/your-unique-id",
+              "method": "POST"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "edge-1",
+            "source": "webhook-trigger",
+            "target": "resize-avatar",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          },
+          {
+            "id": "edge-2",
+            "source": "resize-avatar",
+            "target": "compress-avatar",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          },
+          {
+            "id": "edge-3",
+            "source": "compress-avatar",
+            "target": "webhook-output",
+            "sourceHandle": "output",
+            "targetHandle": "input"
+          }
+        ]
+      }
+    }
+  ]
+}

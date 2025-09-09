@@ -1,0 +1,63 @@
+{
+  "name": "@workflow-app/api",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./config/env": "./src/config/env.js",
+    "./utils/logger": "./src/utils/logger.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:esbuild": "node esbuild.config.js",
+    "start": "node dist/cmd/cli.js",
+    "start:bundle": "node build/cmd/cli.mjs",
+    "start:server": "node dist/cmd/cli.js server",
+    "start:migrate": "node dist/cmd/cli.js migrate",
+    "start:healthcheck": "node dist/cmd/cli.js healthcheck",
+    "typespec:compile": "tsp compile src/typespec/main.tsp --emit @typespec/openapi3",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "dependencies": {
+    "@google-cloud/cloud-sql-connector": "^1.8.3",
+    "@google-cloud/pubsub": "^4.0.0",
+    "@google-cloud/storage": "^7.17.0",
+    "@hono/node-server": "^1.14.1",
+    "@hono/swagger-ui": "^0.5.0",
+    "@hono/zod-validator": "^0.7.2",
+    "@scalar/hono-api-reference": "^0.1.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/pg": "^8.15.5",
+    "archiver": "^6.0.2",
+    "busboy": "^1.6.0",
+    "commander": "^14.0.0",
+    "google-auth-library": "^10.3.0",
+    "googleapis": "^126.0.1",
+    "hono": "^4.6.14",
+    "ioredis": "^5.7.0",
+    "js-yaml": "^4.1.0",
+    "lru-cache": "^11.1.0",
+    "pg": "^8.16.3",
+    "postgres": "^3.4.7",
+    "sharp": "^0.33.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@workflow-app/tsconfig": "file:../../packages/tsconfig",
+    "@types/archiver": "^6.0.3",
+    "@types/busboy": "^1.5.4",
+    "@types/node": "^22.10.5",
+    "@typespec/compiler": "^0.65.0",
+    "@typespec/http": "^0.65.0",
+    "@typespec/openapi3": "^0.65.0",
+    "@typespec/rest": "^0.65.0",
+    "esbuild": "^0.25.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

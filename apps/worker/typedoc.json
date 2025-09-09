@@ -1,0 +1,23 @@
+{
+  "entryPoints": ["./src"],
+  "out": "./docs/worker",
+  "name": "workflow-app Worker Documentation",
+  "navigationLinks": {
+    "GitHub": "https://github.com/workflow-app/workflow-app",
+    "API Documentation": "../api"
+  },
+  "includeVersion": true,
+  "exclude": ["**/node_modules/**", "**/test/**", "**/*.test.ts", "**/*.spec.ts"],
+  "externalPattern": ["**/node_modules/**"],
+  "excludeExternals": true,
+  "excludePrivate": true,
+  "excludeProtected": false,
+  "excludeInternal": true,
+  "readme": "./README.md",
+  "theme": "default",
+  "githubPages": false,
+  "json": "./docs/worker/documentation.json",
+  "categorizeByGroup": true,
+  "categoryOrder": ["Processors", "Services", "Utils", "*"],
+  "groupOrder": ["Processors", "Services", "Utils", "*"]
+}

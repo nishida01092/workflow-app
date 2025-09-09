@@ -1,0 +1,20 @@
+{
+  "name": "@workflow-app/node-registry",
+  "version": "1.0.0",
+  "description": "Node registry for workflow-app workflow nodes",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@workflow-app/node-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.17.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+/* Tailwind v4 configuration */
+@theme {
+  /* Extend Tailwind's theme here if needed */
+}
+
+/* HeroUI theme variables */
+@layer base {
+  :root {
+    --heroui-primary: 224 71.4% 4.1%;
+    --heroui-primary-foreground: 210 20% 98%;
+    --heroui-secondary: 220 14.3% 95.9%;
+    --heroui-secondary-foreground: 220.9 39.3% 11%;
+    --heroui-success: 142 76.2% 36.3%;
+    --heroui-success-foreground: 355.7 100% 97.3%;
+    --heroui-warning: 47.9 95.8% 53.1%;
+    --heroui-warning-foreground: 26 83.3% 14.1%;
+    --heroui-danger: 0 84.2% 60.2%;
+    --heroui-danger-foreground: 0 0% 98%;
+  }
+}

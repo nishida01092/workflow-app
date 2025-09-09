@@ -1,0 +1,44 @@
+{
+  "name": "@workflow-app/worker",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "build:esbuild": "node esbuild.config.js",
+    "start": "node dist/cmd/worker.js start",
+    "start:bundle": "node build/worker.mjs start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "dependencies": {
+    "@workflow-app/api": "workspace:*",
+    "@workflow-app/node-cloudinary": "workspace:*",
+    "@workflow-app/node-core": "workspace:*",
+    "@workflow-app/node-google-drive": "workspace:*",
+    "@workflow-app/node-openai": "workspace:*",
+    "@workflow-app/node-registry": "workspace:*",
+    "@workflow-app/node-slack": "workspace:*",
+    "@workflow-app/node-user-files": "workspace:*",
+    "@workflow-app/node-webhook": "workspace:*",
+    "@google-cloud/pubsub": "^4.0.0",
+    "@google-cloud/storage": "^7.17.0",
+    "axios": "^1.7.9",
+    "commander": "^14.0.0",
+    "pino": "^9.5.0",
+    "pino-pretty": "^13.0.0",
+    "sharp": "^0.33.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@workflow-app/tsconfig": "file:../../packages/tsconfig",
+    "@types/node": "^22.10.5",
+    "esbuild": "^0.25.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,71 @@
+/* React Flow Node z-index override */
+/* Limit node z-index to prevent them from appearing above configuration panels */
+.react-flow__node {
+  z-index: 1 !important;
+}
+
+.react-flow__node.selected {
+  z-index: 10 !important;
+}
+
+.react-flow__node-dragging {
+  z-index: 20 !important;
+}
+
+/* Ensure edges stay below nodes */
+.react-flow__edge {
+  z-index: 0 !important;
+}
+
+/* Ensure selection box stays below panels */
+.react-flow__selection {
+  z-index: 5 !important;
+}
+
+/* Ensure React Flow controls and minimap stay above nodes but below panels */
+.react-flow__controls {
+  z-index: 100 !important;
+}
+
+.react-flow__minimap {
+  z-index: 100 !important;
+}
+
+/* Ensure React Flow background stays at the bottom */
+.react-flow__background {
+  z-index: -1 !important;
+}
+
+/* Configuration Panels - Ensure proper layering and opacity */
+.workflow-config-panel,
+[class*="FloatingConfigPanel"] {
+  isolation: isolate;
+  background-color: white !important;
+}
+
+/* Ensure all panel children have solid backgrounds */
+.workflow-config-panel *,
+[class*="FloatingConfigPanel"] * {
+  background-color: inherit;
+}
+
+/* Force panel container to create new stacking context */
+.workflow-editor-container {
+  position: relative;
+  z-index: 0;
+}
+
+/* Panels overlay container */
+.panels-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.panels-overlay > * {
+  pointer-events: auto;
+}

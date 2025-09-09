@@ -1,0 +1,92 @@
+name: Terraform Deploy
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'infrastructure/terraform/**'
+  pull_request:
+    paths:
+      - 'infrastructure/terraform/**'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - prod
+
+env:
+  TF_VERSION: '1.10.0'
+  WORKING_DIR: 'infrastructure/terraform/main'
+
+jobs:
+  terraform:
+    name: 'Terraform ${{ matrix.environment }}'
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        environment: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', github.event.inputs.environment)) || (github.ref == 'refs/heads/main' && fromJSON('["prod"]') || fromJSON('["dev"]')) }}
+    
+    permissions:
+      contents: read
+      id-token: write  # For GCP authentication
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+      
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+          # Or use service account key for simpler setup:
+          # credentials_json: ${{ secrets.GCP_SA_KEY }}
+      
+      - name: Setup Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+      
+      - name: Retrieve tfvars from Secret Manager
+        working-directory: ${{ env.WORKING_DIR }}
+        run: |
+          echo "Retrieving terraform.tfvars for ${{ matrix.environment }} environment"
+          gcloud secrets versions access latest \
+            --secret="terraform-tfvars-${{ matrix.environment }}" \
+            > terraform.tfvars
+      
+      - name: Terraform Init
+        working-directory: ${{ env.WORKING_DIR }}
+        run: |
+          terraform init \
+            -backend-config="tfvars/${{ matrix.environment }}/backend-config.hcl"
+      
+      - name: Terraform Format Check
+        if: github.event_name == 'pull_request'
+        working-directory: ${{ env.WORKING_DIR }}
+        run: terraform fmt -check -recursive
+      
+      - name: Terraform Plan
+        working-directory: ${{ env.WORKING_DIR }}
+        run: make ci-plan ENV=${{ matrix.environment }}
+      
+      - name: Terraform Apply
+        if: github.event_name != 'pull_request'
+        working-directory: ${{ env.WORKING_DIR }}
+        run: make ci-apply ENV=${{ matrix.environment }}
+      
+      - name: Clean up tfvars
+        if: always()
+        working-directory: ${{ env.WORKING_DIR }}
+        run: rm -f terraform.tfvars tfplan

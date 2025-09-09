@@ -1,0 +1,46 @@
+{
+  "name": "@workflow-app/node-user-files",
+  "version": "1.0.0",
+  "description": "User Files node for browser file upload/download operations",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./src/index.d.ts",
+  "files": [
+    "dist",
+    "src/index.d.ts"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "lint": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@workflow-app/node-core": "workspace:*",
+    "archiver": "^6.0.1",
+    "busboy": "^1.6.0",
+    "file-type": "^18.7.0",
+    "mime-types": "^2.1.35",
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {
+    "@workflow-app/tsconfig": "workspace:*",
+    "@types/archiver": "^6.0.2",
+    "@types/busboy": "^1.5.3",
+    "@types/mime-types": "^2.1.4",
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  }
+}

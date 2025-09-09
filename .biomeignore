@@ -1,0 +1,9 @@
+**/dist/**
+**/build/**
+**/.turbo/**
+**/node_modules/**
+**/*.d.ts
+**/coverage/**
+**/.next/**
+**/out/**
+apps/api/dist/**/*

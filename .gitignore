@@ -1,0 +1,107 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Testing
+coverage
+*.lcov
+.nyc_output
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Turborepo
+.turbo
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Production
+build
+dist
+.vercel
+
+# React Router
+.react-router/
+
+# TypeScript
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+tsp-output/
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment variables
+.env
+.env*.local
+*.tfvars.local
+terraform.local.tfvars
+.terraform.env
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+*.swp
+*.swo
+
+# Claude
+.claude/
+
+# OS
+Thumbs.db
+
+# Temporary files
+*.log
+tmp/
+temp/
+
+# Playwright MCP
+.playwright-mcp/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+
+# Bundle analysis
+stats.html
+
+# Lock files (optional - keep for reproducibility)
+# pnpm-lock.yaml
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+!terraform.tfvars.example
+.terraform.lock.hcl
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+tfplan

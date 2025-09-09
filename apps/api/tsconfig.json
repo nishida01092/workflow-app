@@ -1,0 +1,20 @@
+{
+  "extends": "@workflow-app/tsconfig/node.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "types": ["node", "vitest/globals"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "module": "ES2022",
+    "moduleResolution": "node",
+    "target": "ES2022"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "src/typespec/**/*", "src/generated/**/*"],
+  "ts-node": {
+    "esm": true
+  }
+}

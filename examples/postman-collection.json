@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "workflow-app API",
+    "description": "Collection of API endpoints for workflow-app image processing platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workflows",
+      "item": [
+        {
+          "name": "List Workflows",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/workflows?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "workflows"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "status",
+                  "value": "active",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Workflow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Resize Workflow\",\n  \"description\": \"Resizes images to 800x600\",\n  \"status\": \"active\",\n  \"nodes\": [\n    {\n      \"id\": \"trigger-1\",\n      \"type\": \"webhook-trigger\",\n      \"position\": { \"x\": 100, \"y\": 100 },\n      \"config\": {}\n    },\n    {\n      \"id\": \"resize-1\",\n      \"type\": \"resize\",\n      \"position\": { \"x\": 300, \"y\": 100 },\n      \"config\": {\n        \"width\": 800,\n        \"height\": 600,\n        \"fit\": \"contain\"\n      }\n    },\n    {\n      \"id\": \"output-1\",\n      \"type\": \"webhook-output\",\n      \"position\": { \"x\": 500, \"y\": 100 },\n      \"config\": {\n        \"url\": \"https://webhook.site/{{webhook_site_id}}\",\n        \"method\": \"POST\"\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"edge-1\",\n      \"source\": \"trigger-1\",\n      \"target\": \"resize-1\",\n      \"sourceHandle\": \"output\",\n      \"targetHandle\": \"input\"\n    },\n    {\n      \"id\": \"edge-2\",\n      \"source\": \"resize-1\",\n      \"target\": \"output-1\",\n      \"sourceHandle\": \"output\",\n      \"targetHandle\": \"input\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/workflows",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "workflows"]
+            }
+          }
+        },
+        {
+          "name": "Get Workflow",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/workflows/{{workflow_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "workflows", "{{workflow_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Workflow",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Workflow Name\",\n  \"description\": \"Updated description\",\n  \"status\": \"active\",\n  \"nodes\": [\n    {\n      \"id\": \"trigger-1\",\n      \"type\": \"webhook-trigger\",\n      \"position\": { \"x\": 100, \"y\": 100 },\n      \"config\": {}\n    },\n    {\n      \"id\": \"resize-1\",\n      \"type\": \"resize\",\n      \"position\": { \"x\": 300, \"y\": 100 },\n      \"config\": {\n        \"width\": 1024,\n        \"height\": 768,\n        \"fit\": \"contain\"\n      }\n    },\n    {\n      \"id\": \"output-1\",\n      \"type\": \"webhook-output\",\n      \"position\": { \"x\": 500, \"y\": 100 },\n      \"config\": {\n        \"url\": \"https://webhook.site/{{webhook_site_id}}\",\n        \"method\": \"POST\"\n      }\n    }\n  ],\n  \"edges\": [\n    {\n      \"id\": \"edge-1\",\n      \"source\": \"trigger-1\",\n      \"target\": \"resize-1\",\n      \"sourceHandle\": \"output\",\n      \"targetHandle\": \"input\"\n    },\n    {\n      \"id\": \"edge-2\",\n      \"source\": \"resize-1\",\n      \"target\": \"output-1\",\n      \"sourceHandle\": \"output\",\n      \"targetHandle\": \"input\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/workflows/{{workflow_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "workflows", "{{workflow_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Workflow",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/workflows/{{workflow_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "workflows", "{{workflow_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Validate Workflow",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/workflows/{{workflow_id}}/validate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "workflows", "{{workflow_id}}", "validate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "Trigger Workflow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Webhook-Secret",
+                "value": "{{webhook_secret}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"imageUrl\": \"https://picsum.photos/1920/1080\",\n  \"metadata\": {\n    \"source\": \"postman-test\",\n    \"timestamp\": \"{{$timestamp}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/webhooks/{{workflow_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "webhooks", "{{workflow_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Webhook Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/webhooks/{{workflow_id}}/url",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "webhooks", "{{workflow_id}}", "url"]
+            }
+          }
+        },
+        {
+          "name": "Regenerate Webhook Secret",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/webhooks/{{workflow_id}}/regenerate-secret",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "webhooks", "{{workflow_id}}", "regenerate-secret"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Executions",
+      "item": [
+        {
+          "name": "List Executions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/executions?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "executions"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "workflowId",
+                  "value": "{{workflow_id}}",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "completed",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Execution",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/executions/{{execution_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "executions", "{{execution_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Internal",
+      "item": [
+        {
+          "name": "Queue Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/internal/queues/stats",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "internal", "queues", "stats"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Save workflow ID from create response",
+          "if (pm.request.method === 'POST' && pm.request.url.path.includes('workflows') && !pm.request.url.path.includes('webhooks')) {",
+          "    const jsonData = pm.response.json();",
+          "    if (jsonData.id) {",
+          "        pm.environment.set('workflow_id', jsonData.id);",
+          "        pm.environment.set('webhook_secret', jsonData.webhookSecret);",
+          "    }",
+          "}",
+          "",
+          "// Save execution ID from webhook trigger",
+          "if (pm.request.method === 'POST' && pm.request.url.path.includes('webhooks')) {",
+          "    const jsonData = pm.response.json();",
+          "    if (jsonData.executionId) {",
+          "        pm.environment.set('execution_id', jsonData.executionId);",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3100",
+      "type": "default"
+    },
+    {
+      "key": "webhook_site_id",
+      "value": "your-webhook-site-id",
+      "type": "default"
+    }
+  ]
+}

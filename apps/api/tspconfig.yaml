@@ -1,0 +1,10 @@
+emit:
+  - "@typespec/openapi3"
+
+options:
+  "@typespec/openapi3":
+    "output-file": "./src/generated/openapi/openapi.yaml"
+    
+linter:
+  extends:
+    - "@typespec/http/all"

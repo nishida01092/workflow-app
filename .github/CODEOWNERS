@@ -1,0 +1,21 @@
+# Global owners
+* @workflow-app/core-team
+
+# Frontend
+/apps/web/ @workflow-app/frontend-team
+/packages/*ui*/ @workflow-app/frontend-team
+
+# Backend
+/apps/api/ @workflow-app/backend-team
+/apps/worker/ @workflow-app/backend-team
+/packages/node-core/ @workflow-app/backend-team
+/packages/nodes/ @workflow-app/backend-team
+
+# Infrastructure
+/docker/ @workflow-app/devops-team
+/.github/ @workflow-app/devops-team
+/tests/k6/ @workflow-app/devops-team
+
+# Documentation
+/docs/ @workflow-app/docs-team
+*.md @workflow-app/docs-team
